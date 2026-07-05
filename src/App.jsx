@@ -290,6 +290,15 @@ export default function ExamPlanner() {
     setCollapsed(init);
   };
 
+  const hasContent = Boolean(examName || examDate || topics.length > 0 || plan);
+
+  const startOver = () => {
+    if (!window.confirm("Delete this plan and start a new one? This can't be undone.")) return;
+    setExamName(""); setExamDate(""); setHoursPerDay(2);
+    setTopics([]); setTopicInput(""); setTopicDiff(2);
+    setPlan(null); setError(""); setCollapsed({}); setColorPicker(null);
+  };
+
   const input = {
     background: dark ? "#141927" : "#FFFFFF",
     border: `2px solid ${dark ? "#39415A" : C.ink}`,
@@ -345,7 +354,24 @@ export default function ExamPlanner() {
       <div style={{ maxWidth: 960, margin: "0 auto", padding: "36px 20px 80px", position: "relative" }}>
 
         {/* top bar */}
-        <div className="no-print" style={{ display: "flex", justifyContent: "flex-end", marginBottom: 8 }}>
+        <div className="no-print" style={{ display: "flex", justifyContent: "flex-end", gap: 10, marginBottom: 8 }}>
+          {hasContent && (
+            <button
+              onClick={startOver}
+              aria-label="Delete plan and start over"
+              style={{
+                display: "inline-flex", alignItems: "center", gap: 8,
+                background: C.card, color: C.coral,
+                border: `2px solid ${C.coral}`, borderRadius: 999,
+                padding: "8px 16px", fontWeight: 700, fontSize: 13, cursor: "pointer",
+                fontFamily: "'Space Grotesk', sans-serif",
+                boxShadow: `3px 3px 0 ${C.shadow}`,
+                transition: "background 0.25s, color 0.25s",
+              }}>
+              <span style={{ fontSize: 16 }}>🗑️</span>
+              Start over
+            </button>
+          )}
           <button
             onClick={() => setDark(!dark)}
             aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
