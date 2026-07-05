@@ -690,6 +690,18 @@ export default function ExamPlanner() {
             ☕ buy me a coffee
           </a>
           <span style={{ opacity: 0.6 }}>·</span>
+          <a href="https://aelons.github.io/flashcard-maker/" target="_blank" rel="noopener noreferrer"
+            style={{
+              display: "inline-flex", alignItems: "center", gap: 6,
+              background: "transparent", color: C.ink,
+              padding: "6px 14px", borderRadius: 999, fontWeight: 700,
+              textDecoration: "none", fontSize: 13,
+              fontFamily: "'Space Grotesk', sans-serif",
+              border: `2px solid ${dark ? "#39415A" : "#1E2A44"}`,
+            }}>
+            🃏 Flashcard Maker
+          </a>
+          <span style={{ opacity: 0.6 }}>·</span>
           <a href="https://www.etsy.com/shop/Aelons" target="_blank" rel="noopener noreferrer"
             style={{
               display: "inline-flex", alignItems: "center", gap: 6,
